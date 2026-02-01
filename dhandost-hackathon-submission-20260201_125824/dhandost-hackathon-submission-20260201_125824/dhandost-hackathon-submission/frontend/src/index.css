@@ -1,0 +1,242 @@
+/* ==========================================================================
+   DhanDost - Design System
+   Editorial Finance Aesthetic: Warm, Trustworthy, Sophisticated
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Font Loading - Plus Jakarta Sans (Headings) + Source Sans 3 (Body)
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties - Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color System - Warm tinted neutrals with deep teal accent */
+  --color-bg-primary: oklch(98% 0.005 75);
+  --color-bg-secondary: oklch(95% 0.008 75);
+  --color-bg-tertiary: oklch(100% 0.002 75);
+  
+  --color-surface-1: oklch(100% 0.002 75);
+  --color-surface-2: oklch(97% 0.006 75);
+  --color-surface-3: oklch(94% 0.008 75);
+  
+  /* Text Colors - Warm blacks */
+  --color-text-primary: oklch(18% 0.015 75);
+  --color-text-secondary: oklch(40% 0.012 75);
+  --color-text-tertiary: oklch(55% 0.010 75);
+  --color-text-muted: oklch(65% 0.008 75);
+  
+  /* Accent - Deep Teal (Trust, Finance) */
+  --color-accent: oklch(45% 0.12 195);
+  --color-accent-light: oklch(92% 0.04 195);
+  --color-accent-dark: oklch(35% 0.10 195);
+  --color-accent-hover: oklch(40% 0.13 195);
+  
+  /* Semantic Colors */
+  --color-success: oklch(50% 0.14 145);
+  --color-success-light: oklch(92% 0.04 145);
+  --color-warning: oklch(65% 0.16 85);
+  --color-warning-light: oklch(94% 0.05 85);
+  --color-danger: oklch(55% 0.18 25);
+  --color-danger-light: oklch(94% 0.04 25);
+  --color-info: oklch(55% 0.12 250);
+  --color-info-light: oklch(94% 0.03 250);
+  
+  /* Borders */
+  --color-border: oklch(88% 0.008 75);
+  --color-border-subtle: oklch(92% 0.005 75);
+  
+  /* Typography Scale (1.25 ratio - Major Third) */
+  --font-family-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-family-body: 'Source Sans 3', system-ui, sans-serif;
+  
+  --text-xs: clamp(0.7rem, 0.68rem + 0.1vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.25vw, 1rem);
+  --text-lg: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(1.6rem, 1.4rem + 1vw, 1.875rem);
+  --text-3xl: clamp(2rem, 1.6rem + 2vw, 2.5rem);
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+  
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.65;
+  
+  /* Spacing Scale (4pt base) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  
+  /* Motion */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  
+  /* Shadows - Subtle, warm-tinted */
+  --shadow-sm: 0 1px 2px oklch(18% 0.01 75 / 0.04);
+  --shadow-md: 0 4px 12px oklch(18% 0.01 75 / 0.06);
+  --shadow-lg: 0 8px 24px oklch(18% 0.01 75 / 0.08);
+  --shadow-xl: 0 16px 48px oklch(18% 0.01 75 / 0.10);
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Layout */
+  --max-width-content: 1280px;
+  --sidebar-width: 260px;
+}
+
+/* --------------------------------------------------------------------------
+   Base Styles
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Typography Utilities
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--text-4xl); letter-spacing: -0.02em; }
+h2 { font-size: var(--text-3xl); letter-spacing: -0.015em; }
+h3 { font-size: var(--text-2xl); letter-spacing: -0.01em; }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); font-weight: var(--font-weight-medium); }
+
+p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Focus States (Accessibility)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar Styling
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Utility Classes
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Number formatting for data tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

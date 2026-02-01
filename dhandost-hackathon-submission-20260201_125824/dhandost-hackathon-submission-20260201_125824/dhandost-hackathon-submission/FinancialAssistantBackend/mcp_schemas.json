@@ -1,0 +1,414 @@
+{
+  "transaction_manager": [
+    {
+      "name": "transaction_manager",
+      "description": "Manage financial transactions - add, get, list, and aggregate transactions. Supports actions: add_transaction, get_transaction, list_transactions, aggregate_transactions, get_income_summary",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform: add_transaction, get_transaction, list_transactions, aggregate_transactions, get_income_summary",
+            "enum": ["add_transaction", "get_transaction", "list_transactions", "aggregate_transactions", "get_income_summary"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "transaction_id": {
+            "type": "string",
+            "description": "Transaction ID (for get_transaction or add_transaction)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount"
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "merchant": {
+            "type": "string",
+            "description": "Merchant name"
+          },
+          "transaction_type": {
+            "type": "string",
+            "description": "Type: income or expense",
+            "enum": ["income", "expense"]
+          },
+          "category": {
+            "type": "string",
+            "description": "Transaction category"
+          },
+          "date": {
+            "type": "string",
+            "description": "Transaction date (ISO format)"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Filter start date"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Filter end date"
+          },
+          "group_by": {
+            "type": "string",
+            "description": "Aggregation grouping: category, type, month, week",
+            "enum": ["category", "type", "month", "week"]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results"
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "category_classifier": [
+    {
+      "name": "category_classifier",
+      "description": "Classify transactions into meaningful categories. Supports actions: classify, classify_batch, get_categories, suggest_category",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform: classify, classify_batch, get_categories, suggest_category",
+            "enum": ["classify", "classify_batch", "get_categories", "suggest_category"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description to classify"
+          },
+          "merchant": {
+            "type": "string",
+            "description": "Merchant name"
+          },
+          "transactions": {
+            "type": "array",
+            "description": "Array of transactions for batch classification",
+            "items": {
+              "type": "object",
+              "properties": {
+                "transaction_id": {"type": "string"},
+                "description": {"type": "string"},
+                "merchant": {"type": "string"}
+              }
+            }
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "budget_manager": [
+    {
+      "name": "budget_manager",
+      "description": "Manage budgets - create, update, track spending, and adapt budgets based on income changes. Supports actions: create_budget, update_budget, get_budgets, track_spending, adapt_budget, get_budget_recommendations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["create_budget", "update_budget", "get_budgets", "track_spending", "adapt_budget", "get_budget_recommendations"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "budget_id": {
+            "type": "string",
+            "description": "Budget ID for update operations"
+          },
+          "category": {
+            "type": "string",
+            "description": "Budget category"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Budget amount"
+          },
+          "period": {
+            "type": "string",
+            "description": "Budget period: weekly, monthly, yearly",
+            "enum": ["weekly", "monthly", "yearly"]
+          },
+          "new_income": {
+            "type": "number",
+            "description": "New income amount for budget adaptation"
+          },
+          "old_income": {
+            "type": "number",
+            "description": "Previous income amount for budget adaptation"
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "cash_flow_forecaster": [
+    {
+      "name": "cash_flow_forecaster",
+      "description": "Forecast short-term cash flow and liquidity. Supports actions: forecast, liquidity_check, predict_balance, recurring_analysis",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["forecast", "liquidity_check", "predict_balance", "recurring_analysis"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "days_ahead": {
+            "type": "integer",
+            "description": "Number of days to forecast"
+          },
+          "current_balance": {
+            "type": "number",
+            "description": "Current account balance"
+          },
+          "emergency_fund_target": {
+            "type": "number",
+            "description": "Emergency fund target amount"
+          },
+          "upcoming_expenses": {
+            "type": "number",
+            "description": "Known upcoming expenses"
+          },
+          "target_date": {
+            "type": "string",
+            "description": "Target date for balance prediction (YYYY-MM-DD)"
+          },
+          "known_expenses": {
+            "type": "array",
+            "description": "List of known upcoming expenses",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {"type": "string"},
+                "amount": {"type": "number"},
+                "day": {"type": "integer"}
+              }
+            }
+          },
+          "known_income": {
+            "type": "array",
+            "description": "List of known upcoming income",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {"type": "string"},
+                "amount": {"type": "number"},
+                "day": {"type": "integer"}
+              }
+            }
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "anomaly_detector": [
+    {
+      "name": "anomaly_detector",
+      "description": "Detect suspicious or fraudulent activity and analyze transactions for unusual patterns. Supports actions: detect, analyze_transaction, get_risk_score, get_alerts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["detect", "analyze_transaction", "get_risk_score", "get_alerts"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount to analyze"
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "merchant": {
+            "type": "string",
+            "description": "Merchant name"
+          },
+          "location": {
+            "type": "string",
+            "description": "Transaction location"
+          },
+          "time": {
+            "type": "string",
+            "description": "Transaction time (ISO format)"
+          },
+          "transactions": {
+            "type": "array",
+            "description": "List of transactions to analyze for anomalies"
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "impact_analyzer": [
+    {
+      "name": "impact_analyzer",
+      "description": "Show the immediate financial impact of a transaction (before vs after). Supports actions: analyze_impact, simulate_purchase, what_if_analysis",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["analyze_impact", "simulate_purchase", "what_if_analysis"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction or purchase amount"
+          },
+          "transaction_type": {
+            "type": "string",
+            "description": "Type: income or expense",
+            "enum": ["income", "expense"]
+          },
+          "category": {
+            "type": "string",
+            "description": "Transaction category"
+          },
+          "current_balance": {
+            "type": "number",
+            "description": "Current account balance"
+          },
+          "description": {
+            "type": "string",
+            "description": "Purchase description"
+          },
+          "monthly_income": {
+            "type": "number",
+            "description": "Monthly income for simulation"
+          },
+          "scenario": {
+            "type": "string",
+            "description": "What-if scenario type",
+            "enum": ["income_change", "expense_reduction", "all"]
+          },
+          "current_income": {
+            "type": "number",
+            "description": "Current monthly income"
+          },
+          "current_expenses": {
+            "type": "number",
+            "description": "Current monthly expenses"
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "split_pay_manager": [
+    {
+      "name": "split_pay_manager",
+      "description": "Support split-pay or group-based transactions. Manage shared expenses among multiple users. Supports actions: create_split, get_splits, settle_split, calculate_balances, get_owed",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["create_split", "get_splits", "settle_split", "calculate_balances", "get_owed"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "split_id": {
+            "type": "string",
+            "description": "Split transaction ID"
+          },
+          "total_amount": {
+            "type": "number",
+            "description": "Total amount to split"
+          },
+          "description": {
+            "type": "string",
+            "description": "Split description"
+          },
+          "participants": {
+            "type": "array",
+            "description": "List of participant user IDs",
+            "items": {"type": "string"}
+          },
+          "paid_by": {
+            "type": "string",
+            "description": "User ID of person who paid"
+          },
+          "split_type": {
+            "type": "string",
+            "description": "How to split: equal, percentage, exact",
+            "enum": ["equal", "percentage", "exact"]
+          },
+          "percentages": {
+            "type": "object",
+            "description": "Percentage split per participant"
+          },
+          "exact_amounts": {
+            "type": "object",
+            "description": "Exact amount per participant"
+          },
+          "settled_by": {
+            "type": "string",
+            "description": "User ID who settled the split"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Settlement amount"
+          },
+          "group_members": {
+            "type": "array",
+            "description": "List of group member user IDs",
+            "items": {"type": "string"}
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ],
+  "insights_generator": [
+    {
+      "name": "insights_generator",
+      "description": "Generate comprehensive financial insights and signals. Provides overspending alerts, behavior analysis, and recommendations. Supports actions: generate_insights, overspending_check, behavior_analysis, get_recommendations, income_vs_expense",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action to perform",
+            "enum": ["generate_insights", "overspending_check", "behavior_analysis", "get_recommendations", "income_vs_expense"]
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User identifier"
+          },
+          "months": {
+            "type": "integer",
+            "description": "Number of months for visualization data"
+          }
+        },
+        "required": ["action"]
+      }
+    }
+  ]
+}

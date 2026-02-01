@@ -1,0 +1,201 @@
+/* Tool Component Styles */
+
+.toolContainer {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-1);
+  overflow: hidden;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.toolContainer:hover {
+  border-color: var(--color-border-hover, var(--color-accent-light));
+  box-shadow: var(--shadow-sm);
+}
+
+.toolHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+}
+
+.toolHeader:hover {
+  background: var(--color-bg-secondary);
+}
+
+.toolHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-tertiary);
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.toolIcon {
+  color: var(--color-accent);
+}
+
+.toolName {
+  font-family: var(--font-family-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.stateBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.badgeRunning {
+  background: oklch(92% 0.04 250 / 0.5);
+  color: oklch(50% 0.15 250);
+}
+
+.badgeSuccess {
+  background: oklch(92% 0.04 150 / 0.5);
+  color: oklch(45% 0.15 150);
+}
+
+.badgeError {
+  background: oklch(92% 0.04 25 / 0.5);
+  color: oklch(55% 0.18 25);
+}
+
+.badgeDefault {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-tertiary);
+}
+
+.iconSpinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.iconSuccess {
+  color: oklch(45% 0.15 150);
+}
+
+.iconError {
+  color: oklch(55% 0.18 25);
+}
+
+.iconDefault {
+  color: var(--color-text-tertiary);
+}
+
+.toolContent {
+  padding: 0 var(--space-4) var(--space-4);
+  animation: slideDown var(--duration-normal) var(--ease-out-expo);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toolSection {
+  margin-bottom: var(--space-3);
+}
+
+.toolSection:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+
+.codeBlock {
+  background: oklch(20% 0.01 75);
+  color: oklch(95% 0 0);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: var(--text-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+.codeBlock code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.errorMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: oklch(92% 0.04 25 / 0.3);
+  border: 1px solid oklch(92% 0.04 25);
+  border-radius: var(--radius-md);
+  color: oklch(40% 0.18 25);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.toolMetadata {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--text-xs);
+}
+
+.metadataLabel {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
+}
+
+.metadataValue {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  font-family: 'SF Mono', Monaco, monospace;
+  color: var(--color-text-secondary);
+}
